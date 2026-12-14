@@ -14,6 +14,12 @@ On **Windows 11**, Microsoft’s built-in **Phone Link Instant Hotspot** feature
 
 ---
 
+## Demo
+
+![Bluetooth-triggered auto hotspot demo](docs/bluetooth-auto-hotspot-demo.gif)
+
+---
+
 ## How It Works
 
 ```text
@@ -101,6 +107,7 @@ Android-Windows-Auto-Tether/
 ├── macrodroid/
 │   └── Auto-Hotspot-Bluetooth.macro # Sanitized MacroDroid export (placeholder PC target)
 ├── docs/
+│   ├── bluetooth-auto-hotspot-demo.gif
 │   ├── setup.md
 │   ├── architecture.md
 │   └── troubleshooting.md
