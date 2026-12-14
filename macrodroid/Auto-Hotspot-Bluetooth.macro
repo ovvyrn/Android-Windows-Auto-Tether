@@ -1,0 +1,60 @@
+{
+  "globalVariables": [],
+  "macro": {
+    "aiGenerated": 0,
+    "breakpoints": [],
+    "disabledTimestamp": 0,
+    "exportedActionBlocks": [],
+    "exportedSharedScenes": [],
+    "forceEvenIfNotEnabledTimestamp": 0,
+    "isActionBlock": false,
+    "isExtra": false,
+    "isFavourite": true,
+    "lastEditedTimestamp": 0,
+    "localVariableSeparators": [],
+    "localVariables": [],
+    "localVarsAlphabetical": true,
+    "loggingLevel": 0,
+    "m_GUID": -8962879878962888991,
+    "m_actionList": [
+      {
+        "a16PlusMechanism": 0,
+        "state": 0,
+        "turnWifiOn": false,
+        "useLegacyMechanism": false,
+        "disableLogging": false,
+        "m_SIGUID": -8282140263565226233,
+        "m_classType": "SetHotspotAction",
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false
+      }
+    ],
+    "m_category": "Uncategorized",
+    "m_completed": true,
+    "m_constraintList": [],
+    "m_description": "Automatically enables Wi-Fi Hotspot via Shizuku when your Windows PC connects over Bluetooth. Replace YOUR_WINDOWS_PC with your paired PC Bluetooth device after importing.",
+    "m_descriptionOpen": false,
+    "m_enabled": true,
+    "m_excludeLog": false,
+    "m_headingColor": 0,
+    "m_isOrCondition": false,
+    "m_name": "Auto Hotspot (Windows Bluetooth)",
+    "m_triggerList": [
+      {
+        "m_anyDevice": false,
+        "m_btState": 2,
+        "m_deviceAddress": "00:00:00:00:00:00",
+        "m_deviceAlias": "YOUR_WINDOWS_PC",
+        "m_deviceName": "YOUR_WINDOWS_PC",
+        "disableLogging": false,
+        "m_SIGUID": -4882885240663796192,
+        "m_classType": "BluetoothTrigger",
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false
+      }
+    ]
+  },
+  "macroExportVersion": 1
+}

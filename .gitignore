@@ -1,0 +1,18 @@
+# Third-party binaries / APKs (link to upstream releases instead of uploading)
+*.apk
+*.aab
+*.zip
+
+# Personal exports & raw unredacted screenshots
+*.raw.png
+*.raw.jpg
+*_private*
+device-logs/
+logcat*.txt
+
+# Windows / IDE / OS junk
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
