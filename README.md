@@ -50,9 +50,9 @@ On **Windows 11**, Microsoft’s built-in **Phone Link Instant Hotspot** feature
 | :---: | :---: | :---: |
 | ![MacroDroid Automation](assets/01-macrodroid-automation.png) | ![Bluetooth Trigger](assets/001-macrodroid-trigger.png) | ![Hotspot Action](assets/002-macrodroid-action.png) |
 
-| Shizuku Running (`adb` mode) | Windows Bluetooth Paired |
-| :---: | :---: |
-| ![Shizuku Running](assets/02-shizuku-service.png) | ![Windows Bluetooth](assets/03-windows-bluetooth.png) |
+| Shizuku Running (`adb` mode) | Windows Bluetooth Paired | Windows Wi-Fi Connected |
+| :---: | :---: | :---: |
+| ![Shizuku Running](assets/02-shizuku-service.png) | ![Windows Bluetooth](assets/03-windows-bluetooth.png) | ![Windows Wi-Fi Connected](assets/04-windows-wifi-connected.png) |
 
 *(Note: `thedjchi/Shizuku` `v13.7.0` displays `Version 13.6, adb` inside its status card.)*
 
@@ -109,7 +109,8 @@ Android-Windows-Auto-Tether/
     ├── 001-macrodroid-trigger.png
     ├── 002-macrodroid-action.png
     ├── 02-shizuku-service.png
-    └── 03-windows-bluetooth.png
+    ├── 03-windows-bluetooth.png
+    └── 04-windows-wifi-connected.png
 ```
 
 ---
