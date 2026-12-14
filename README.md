@@ -124,4 +124,4 @@ This project does **not** claim to have invented Shizuku, MacroDroid, ADB, or Bl
 | **Shizuku (Android 17 fork)** | thedjchi | Apache License 2.0 | [thedjchi/Shizuku](https://github.com/thedjchi/Shizuku) |
 | **MacroDroid** | ArloSoft | Proprietary (Free / Pro on Google Play) | [MacroDroid](https://www.macrodroid.com/) |
 | **Android SDK Platform-Tools (`adb`)** | Google | Android SDK License | [Android Developer Tools](https://developer.android.com/tools/releases/platform-tools) |
-| **Scripts, Docs & Config in this repo** | ovvryn | MIT License | [`LICENSE`](LICENSE) |
+| **Scripts, Docs & Config in this repo** | ovvyrn | MIT License | [`LICENSE`](LICENSE) |
