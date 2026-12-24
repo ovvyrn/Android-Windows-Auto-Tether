@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate PowerShell parsing & ADB helper tests
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          & .\tests\Test-AdbCommon.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Validate repository (JSON, AST, launchers, links)
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          & .\tests\Test-Repository.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Lint Markdown files
+        uses: DavidAnson/markdownlint-cli2-action@v16
+        continue-on-error: true
+        with:
+          globs: "**/*.md"

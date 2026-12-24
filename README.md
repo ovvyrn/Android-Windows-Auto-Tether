@@ -1,5 +1,7 @@
 # Android-Windows Auto Tether
 
+[![CI](https://github.com/ovvyrn/Android-Windows-Auto-Tether/actions/workflows/ci.yml/badge.svg)](https://github.com/ovvyrn/Android-Windows-Auto-Tether/actions/workflows/ci.yml)
+
 A **rootless** automation workflow and Windows recovery toolkit that gives Windows 11 + unsupported Android phones (such as Nothing OS on Android 17) a **Mac-style Instant Hotspot** experience—without touching your phone to toggle Mobile Hotspot on.
 
 ---
@@ -64,6 +66,20 @@ On **Windows 11**, Microsoft’s built-in **Phone Link Instant Hotspot** feature
 
 ---
 
+## Tools at a Glance
+
+| Windows Script | What it does | When to run it |
+| :--- | :--- | :--- |
+| [`scripts/Setup-MacroDroid-Perms.bat`](scripts/Setup-MacroDroid-Perms.bat) | Grants MacroDroid/Shizuku permissions, battery whitelists, disables ADB auth timeout; validates each step | First-time setup (USB) |
+| [`scripts/Restart-Shizuku.bat`](scripts/Restart-Shizuku.bat) | Starts Shizuku over USB ADB by resolving `libshizuku.so` from `pm path` (with `start.sh` fallback) | After every phone reboot or banking-app toggle |
+| [`scripts/Restart-Shizuku-Wireless.bat`](scripts/Restart-Shizuku-Wireless.bat) | Same as above, but over **Wireless ADB** (pair/connect prompts) | Cable-free recovery on a trusted private Wi-Fi/hotspot |
+| [`scripts/Diagnose.bat`](scripts/Diagnose.bat) | Prints a redacted health report (Windows/ADB/device/Shizuku/MacroDroid/permissions/battery) and copies it to clipboard | Before opening a GitHub issue or when stuck |
+| [`scripts/Trigger-Hotspot-BT.bat`](scripts/Trigger-Hotspot-BT.bat) | Fires a Bluetooth handshake to your phone from Windows (optional Phone Link alternative; `-Watch` mode watches for offline state) | You don't use Phone Link Calls |
+
+All scripts auto-detect `adb.exe` (PATH, WinGet, Android SDK, `C:\platform-tools`), handle multiple connected devices with an interactive picker (or `-Serial <id>`), and clean up `adb shell` output quirks (CRLF, split APKs).
+
+---
+
 ## Quick Start
 
 1. **Install prerequisites on Windows & Android:**
@@ -74,12 +90,13 @@ On **Windows 11**, Microsoft’s built-in **Phone Link Instant Hotspot** feature
    - Phone: Install **MacroDroid** (Google Play Store) and the Android 17-compatible **Shizuku** fork from [`thedjchi/Shizuku` Releases](https://github.com/thedjchi/Shizuku/releases) *(required if you are on Android 17; see [Troubleshooting](docs/troubleshooting.md))*.
 2. **Enable Developer options & USB debugging** on your phone (set **Default USB configuration → No data transfer**).
 3. **Run first-time permission setup** (plug phone via USB):
-   - Double-click [`scripts/Setup-MacroDroid-Perms.bat`](scripts/Setup-MacroDroid-Perms.bat) *(or follow the [manual ADB commands](docs/setup.md#manual-adb-setup-no-scripts))*.
+   - Double-click [`scripts/Setup-MacroDroid-Perms.bat`](scripts/Setup-MacroDroid-Perms.bat) *(or follow the [manual ADB commands](docs/setup.md#option-b-manual-adb-setup-no-scripts))*.
 4. **Start Shizuku:**
-   - Double-click [`scripts/Restart-Shizuku.bat`](scripts/Restart-Shizuku.bat).
+   - Double-click [`scripts/Restart-Shizuku.bat`](scripts/Restart-Shizuku.bat) *(or [`scripts/Restart-Shizuku-Wireless.bat`](scripts/Restart-Shizuku-Wireless.bat) on trusted Wi-Fi)*.
 5. **Authorize & Configure MacroDroid:**
    - Open **Shizuku → Authorized applications** and enable **MacroDroid**.
    - Import [`macrodroid/Auto-Hotspot-Bluetooth.macro`](macrodroid/Auto-Hotspot-Bluetooth.macro) and point the trigger to your paired Windows PC *(or create it manually in 3 taps—see [`docs/setup.md`](docs/setup.md))*.
+   - Optional: add a **Wi-Fi not connected** constraint so the hotspot only turns on when your phone isn't already on home/office Wi-Fi (see [Smart Hotspot Constraint](docs/setup.md#optional-smart-hotspot-constraint-save-battery--data)).
    - Enable **Turn off hotspot automatically** in Android Wi-Fi Hotspot settings, and check **Connect automatically** for that Wi-Fi network on Windows 11.
 
 Full step-by-step instructions (including manual commands): **[`docs/setup.md`](docs/setup.md)**
@@ -88,7 +105,7 @@ Full step-by-step instructions (including manual commands): **[`docs/setup.md`](
 
 ## Documentation
 
-- [`docs/setup.md`](docs/setup.md) — Step-by-step setup (scripted + manual ADB commands)
+- [`docs/setup.md`](docs/setup.md) — Step-by-step setup (scripted + manual ADB commands, wireless recovery, smart constraint, Windows BT trigger)
 - [`docs/architecture.md`](docs/architecture.md) — System architecture & why Bluetooth + Shizuku + Wi-Fi works
 - [`docs/troubleshooting.md`](docs/troubleshooting.md) — Real fixes for PG/public Wi-Fi SSL errors, Android 17 Shizuku bugs, banking apps, and Windows Bluetooth auto-disconnects
 
@@ -102,22 +119,34 @@ Android-Windows-Auto-Tether/
 ├── LICENSE
 ├── .gitignore
 ├── scripts/
-│   ├── Restart-Shizuku.bat          # 1-click USB ADB recovery script
-│   └── Setup-MacroDroid-Perms.bat   # 1-click first-time permission & battery whitelist script
+│   ├── Restart-Shizuku.bat             # 1-click USB ADB recovery launcher
+│   ├── Restart-Shizuku-Wireless.bat    # 1-click Wireless ADB recovery launcher
+│   ├── Setup-MacroDroid-Perms.bat      # 1-click permission & battery whitelist launcher
+│   ├── Diagnose.bat                    # 1-click redacted diagnostic report
+│   ├── Trigger-Hotspot-BT.bat          # Optional Windows-side Bluetooth wake trigger
+│   ├── *.ps1                           # PowerShell engines for the launchers above
+│   └── lib/
+│       └── adb-common.ps1              # Shared ADB discovery, parsing, ABI/path helpers
 ├── macrodroid/
-│   └── Auto-Hotspot-Bluetooth.macro # Sanitized MacroDroid export (placeholder PC target)
+│   └── Auto-Hotspot-Bluetooth.macro    # Sanitized MacroDroid export (placeholder PC target)
 ├── docs/
 │   ├── bluetooth-auto-hotspot-demo.gif
 │   ├── setup.md
 │   ├── architecture.md
 │   └── troubleshooting.md
-└── assets/
-    ├── 01-macrodroid-automation.png
-    ├── 001-macrodroid-trigger.png
-    ├── 002-macrodroid-action.png
-    ├── 02-shizuku-service.png
-    ├── 03-windows-bluetooth.png
-    └── 04-windows-wifi-connected.png
+├── assets/
+│   ├── 01-macrodroid-automation.png
+│   ├── 001-macrodroid-trigger.png
+│   ├── 002-macrodroid-action.png
+│   ├── 02-shizuku-service.png
+│   ├── 03-windows-bluetooth.png
+│   └── 04-windows-wifi-connected.png
+├── tests/
+│   ├── Test-AdbCommon.ps1              # Unit tests for ADB output/ABI/path parsing
+│   └── Test-Repository.ps1             # Validates JSON, scripts, launchers, and doc links
+└── .github/
+    ├── workflows/ci.yml                # Runs tests + validation on Windows
+    └── ISSUE_TEMPLATE/                 # Bug report (asks for Diagnose output) & feature request
 ```
 
 ---

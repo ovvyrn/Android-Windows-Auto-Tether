@@ -13,7 +13,7 @@ Every issue documented below was encountered and resolved while building this se
 
 **Fix:**
 1. Skip Wireless Debugging completely and start Shizuku over **USB ADB** using [`scripts/Restart-Shizuku.bat`](../scripts/Restart-Shizuku.bat).
-2. *(Optional wireless alternative)*: Don’t use isolated PG/public Wi-Fi—connect your phone to a trusted private hotspot (e.g., Windows Mobile Hotspot shared from another connection) and use the latest `thedjchi/Shizuku` APK.
+2. *(Optional wireless alternative)*: Don’t use isolated PG/public Wi-Fi—connect your phone to a trusted private hotspot (e.g., Windows Mobile Hotspot shared from another connection) and use [`scripts/Restart-Shizuku-Wireless.bat`](../scripts/Restart-Shizuku-Wireless.bat) with the latest `thedjchi/Shizuku` APK.
 
 ---
 
@@ -64,6 +64,7 @@ Every issue documented below was encountered and resolved while building this se
 1. Turn Developer options / USB debugging OFF while using your banking app.
 2. When done, turn **Developer options + USB debugging** back **ON**.
 3. Plug into your PC for 5 seconds and double-click [`scripts/Restart-Shizuku.bat`](../scripts/Restart-Shizuku.bat).
+4. Prefer no cable? Use [`scripts/Restart-Shizuku-Wireless.bat`](../scripts/Restart-Shizuku-Wireless.bat) on a trusted private Wi-Fi/hotspot (pair once under Android *Wireless debugging*).
 
 ---
 
@@ -78,3 +79,31 @@ Every issue documented below was encountered and resolved while building this se
    - Open **Device Manager → Bluetooth → Realtek Bluetooth Adapter → Properties → Power Management**.
    - Uncheck *"Allow the computer to turn off this device to save power"*.
 3. Remember: your hotspot macro only needs the initial 1–2 second Bluetooth connection handshake to fire—once the Wi-Fi hotspot is on, Windows switches to Wi-Fi.
+4. **Don't use Phone Link?** Use [`scripts/Trigger-Hotspot-BT.bat`](../scripts/Trigger-Hotspot-BT.bat) (single nudge) or run `scripts\Trigger-Hotspot-BT.ps1 -DeviceName "<PhoneName>" -OnlyWhenOffline -Watch -NoPause` as a lightweight background watcher.
+
+---
+
+### 7. Multiple Android devices connected / wrong device targeted
+
+**Why:**
+- `adb` refuses to run shell commands when more than one device (emulator, WSA, second phone) is attached: `error: more than one device/emulator`.
+
+**Fix:**
+- The updated scripts show a numbered picker when multiple authorized devices are connected.
+- For unattended/scripted use, pass the serial explicitly:
+  ```powershell
+  .\scripts\Restart-Shizuku.ps1 -Serial R5CT12345AB
+  ```
+
+---
+
+### 8. Something is off and you're not sure which step failed
+
+Run [`scripts/Diagnose.bat`](../scripts/Diagnose.bat). It prints:
+- Windows build, ADB path/version, Bluetooth adapters, Wi-Fi state
+- Connected phone model / Android version / SDK / ABI (serial masked)
+- Shizuku installed + version + running state, and warns about the Android 17 `v13.6.x` bug
+- MacroDroid installed + each required permission (`granted=true/false`)
+- Battery whitelist state for Shizuku/MacroDroid and `adb_allowed_connection_time`
+
+The report is copied to your clipboard—paste it directly into a GitHub issue. Use `-Unmasked` only if you intentionally want the raw serial included in your own local copy.

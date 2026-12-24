@@ -33,7 +33,7 @@
     "m_category": "Uncategorized",
     "m_completed": true,
     "m_constraintList": [],
-    "m_description": "Automatically enables Wi-Fi Hotspot via Shizuku when your Windows PC connects over Bluetooth. Replace YOUR_WINDOWS_PC with your paired PC Bluetooth device after importing.",
+    "m_description": "Automatically enables Wi-Fi Hotspot via Shizuku when your Windows PC connects over Bluetooth. Replace YOUR_WINDOWS_PC with your paired PC Bluetooth device after importing. Tip: add a Wi-Fi State -> Not Connected constraint in MacroDroid so the hotspot only turns on when your phone is offline.",
     "m_descriptionOpen": false,
     "m_enabled": true,
     "m_excludeLog": false,
